@@ -27,10 +27,10 @@ const projects = [
     tags: ['Governed AI', 'Local-first', 'Automation'],
   },
   {
-    id: 'optima', number: '02', title: 'Optima',
-    eyebrow: 'Decision Intelligence & Optimization',
-    description: 'Visual decision support for real-world constraints. Starting with facility location, with routing, allocation, and scheduling on the roadmap.',
-    tags: ['Operations Research', 'Decision Support', 'Optimization'],
+    id: 'optima', number: '02', title: 'Zicotix Workspace',
+    eyebrow: 'Decision Intelligence Workspace',
+    description: 'A free-download local-first workspace for decisions, product economics, research evidence, and commerce analysis — with optional hosted intelligence.',
+    tags: ['Decision Support', 'Local-first', 'Commerce'],
   },
 ]
 
@@ -50,7 +50,7 @@ function Navbar({ onContact }) {
   const [open, setOpen] = useState(false)
   const navRef = useRef(null)
   const menuRef = useRef(null)
-  const links = [['Work', '#work'], ['Aegis', '#aegis'], ['Optima', '#optima'], ['Studio', '#about'], ['FAQ', '#questions'], ['Contact', '#contact']]
+  const links = [['Work', '#work'], ['Aegis', '#aegis'], ['Workspace', '#optima'], ['Studio', '#about'], ['FAQ', '#questions'], ['Contact', '#contact']]
   useEffect(() => {
     const close = () => setOpen(false)
     const desktop = window.matchMedia('(min-width: 1101px)')
@@ -136,7 +136,7 @@ function Hero({ suspended = false }) {
       <div className="hero-content">
         <p className="kicker" data-reveal>Z I C O T I X</p>
         <h1 id="hero-title" data-reveal>Building intelligent<br />systems that<br /><span>actually do things.</span></h1>
-        <p className="hero-copy" data-reveal>We turn ambitious ideas into intelligent systems — from governed personal AI to optimization tools and automation.</p>
+        <p className="hero-copy" data-reveal>We turn ambitious ideas into intelligent systems — from governed personal AI to decision intelligence, optimization, and automation.</p>
         <div className="hero-actions" data-reveal>
           <a className="pill pill-primary" href="#work">Explore Work <span>→</span></a>
           <a className="pill" href="#about">About Zicotix</a>
@@ -173,7 +173,7 @@ function ProjectSection({ project, index, onDetails }) {
 function FocusAreas() {
   const items = [
     ['Governed Intelligence', 'Systems built around evidence, privacy, user control, and deliberate action.'],
-    ['Optimization & Decision Support', 'Tools that help make better choices across routing, allocation, scheduling, and strategy.'],
+    ['Optimization & Decision Support', 'Tools that help make better choices across product economics, routing, allocation, scheduling, and strategy.'],
     ['Automation & Applied Systems', 'Practical software, workflows, and infrastructure that turn ideas into repeatable results.'],
   ]
   return (
