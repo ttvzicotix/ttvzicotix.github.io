@@ -1,4 +1,6 @@
-// Public-facing configuration only. Never place API secrets here.
+// Public-facing configuration only. Never place API secrets, Stripe Price IDs, or webhook secrets here.
+const workspaceUrl = String(import.meta.env.VITE_ZICOTIX_WORKSPACE_URL || '').trim()
+
 export const site = {
   name: 'Zicotix',
   email: 'zicotixai@protonmail.com',
@@ -7,6 +9,8 @@ export const site = {
   formEndpoint: 'https://formsubmit.co/ajax/zicotixai@protonmail.com',
   // Enable only after Andrew confirms the activation and receives a test message.
   contactDeliveryVerified: false,
+  // Set only after the production Workspace/account service/Stripe test-mode launch gate is complete.
+  workspaceUrl: workspaceUrl || null,
   shopUrl: null,
 }
 export const socials = [
@@ -40,24 +44,24 @@ export const projectDetails = {
   },
   optima: {
     name: 'Zicotix Workspace', status: 'Commercial product · launch build in development', category: 'Decision intelligence workspace',
-    introduction: 'One workspace for turning uncertain ideas, evidence, product economics, and commerce performance into clearer decisions.',
-    overview: 'Zicotix Workspace brings four deterministic decision modules into one local-first interface: Command for weighted decisions, Scout for product economics, Research for evidence quality, and Commerce for funnel and contribution analysis. The downloadable Core tier stays useful for free; optional Pro and Studio plans add hosted intelligence and enrichment.',
+    introduction: 'One workspace for turning uncertain choices, evidence, product economics, and commerce performance into clearer decisions.',
+    overview: 'Zicotix Workspace combines four deterministic decision modules in one local-first project system. Core gives people enough real capability to prove the workflow for free; Pro and Studio unlock the product and commerce modules plus hosted intelligence where it adds value.',
     features: [
-      ['One project history', 'Move from a decision to product scouting, research, and commerce analysis without splitting the work across separate apps.'],
-      ['Local-first core', 'Core includes the deterministic engines, three active projects, local run history, and JSON export without requiring hosted credits.'],
-      ['Optional hosted intelligence', 'A 14-day Pro trial and paid plans add Copilot, enrichment, and higher limits. Z-Credits are reserved for variable-cost hosted operations, not local calculations.'],
+      ['Core · Free', 'Full Command + Research, three active projects, local history/export, plus real sample previews of Scout + Commerce. Local deterministic work uses zero Z-Credits.'],
+      ['Pro · $14/month', 'All four modules with custom inputs, unlimited projects, saved Scout/Commerce runs, hosted Copilot and enrichment, 1,000 Z-Credits per paid cycle. A 14-day trial includes 500 trial Z-Credits.'],
+      ['Studio · $44/month', 'Everything in Pro plus 5,000 Z-Credits per paid cycle, batch analysis, automation recipes, priority hosted compute, and expanded operating limits.'],
     ],
     workflow: [
-      ['Frame the decision', 'Use Command to compare alternatives, criteria, confidence, and sensitivity.'],
-      ['Test the economics', 'Use Scout to calculate contribution margin and acquisition break-even points before committing capital.'],
-      ['Check the evidence', 'Use Research to score claim support, recency, source quality, and uncertainty.'],
-      ['Operate from the result', 'Use Commerce to connect funnel performance to contribution economics and choose a bounded next action.'],
+      ['Frame the decision', 'Use Command to compare alternatives, hard constraints, confidence, tradeoffs, and winner sensitivity.'],
+      ['Interrogate the evidence', 'Use Research to expose support, contradiction, source quality, recency, independence, and evidence gaps.'],
+      ['Test the economics', 'Trial/Pro unlocks Scout for contribution margin, break-even acquisition economics, fixed-cost thresholds, and downside/base/upside scenarios.'],
+      ['Operate from the result', 'Trial/Pro unlocks Commerce for funnel integrity, bottleneck diagnosis, contribution economics, ad headroom, and bounded kill / iterate / scale signals.'],
     ],
-    example: '“Should we launch this product, what evidence supports the decision, and what does the funnel need to look like for the economics to work?”',
-    exampleNote: 'Local deterministic modules do not consume Z-Credits. Hosted features depend on an account, plan entitlement, and available credit balance.',
-    boundaries: 'The commercial workspace is being developed as a free-download product with optional subscriptions. Payment state is handled server-side through Stripe; hosted AI remains fail-closed until a production provider is configured.',
-    roadmap: ['Launch the unified Core workspace', 'Connect production account hosting and Stripe Price IDs', 'Add governed hosted Copilot, enrichment, batch runs, and automation recipes'],
-    tech: ['React', 'Decision analysis', 'Operations research', 'Local-first storage', 'Stripe billing'],
-    link: null,
+    example: '“Should we launch this product, how robust is the decision, what evidence is weak, and what economics must be true before we scale?”',
+    exampleNote: 'Z-Credits are non-transferable service units with no cash value. They are used only for variable-cost hosted operations and are not charged for local deterministic runs.',
+    boundaries: 'The production Workspace URL is intentionally hidden until account hosting, monthly Stripe Price IDs, signed webhooks, test-mode checkout/cancellation, and release acceptance are verified. Stripe secrets and Price IDs never enter this public frontend.',
+    roadmap: ['Ship a verified downloadable Core build', 'Complete production account hosting + Stripe monthly checkout', 'Launch governed hosted Copilot/enrichment, then deepen Studio batch and automation workflows'],
+    tech: ['React', 'Decision analysis', 'Evidence scoring', 'Local-first storage', 'Stripe subscriptions'],
+    link: workspaceUrl ? { label: 'Open Zicotix Workspace', url: workspaceUrl } : null,
   },
 }
