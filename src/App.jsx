@@ -164,9 +164,13 @@ function Hero({ suspended = false }) {
 
 function ProjectSection({ project, index, onDetails }) {
   const hasArt = project.id === 'aegis' || project.id === 'optima'
-  const liveUrl = project.id === 'dotasage' ? 'https://dotasage.vercel.app/' : null
+  const liveUrl = project.id === 'dotasage'
+    ? 'https://dotasage.vercel.app/'
+    : project.id === 'degreeroi'
+      ? 'https://degree-roi.streamlit.app/'
+      : null
   const teamUrl = project.id === 'degreeroi' ? 'https://github.com/Rleslie356/DegreeROI' : null
-  const forkUrl = project.id === 'degreeroi' ? 'https://github.com/ttvzicotix/DegreeROI' : null
+  const forkUrl = null
   return (
     <article className={`project project-${project.id}`} id={project.id} aria-labelledby={`${project.id}-title`}>
       <div className="project-art" aria-hidden="true">

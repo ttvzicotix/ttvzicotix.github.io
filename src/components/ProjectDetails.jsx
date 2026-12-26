@@ -7,7 +7,7 @@ export default function ProjectDetails({ id, onClose, onContact }) {
   const project = projectDetails[id]
   const [tab, setTab] = useState('Overview')
   const buttons = useRef([])
-  const tabs = ['Overview', 'Workflow', 'Direction']
+  const tabs = project?.hideDirection ? ['Overview', 'Workflow'] : ['Overview', 'Workflow', 'Direction']
   if (!project) return null
   const changeTab = (event, index) => {
     let next = index
