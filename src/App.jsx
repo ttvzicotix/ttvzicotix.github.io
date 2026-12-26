@@ -32,6 +32,12 @@ const projects = [
     description: 'Visual decision support for real-world constraints. Starting with facility location, with routing, allocation, and scheduling on the roadmap.',
     tags: ['Operations Research', 'Decision Support', 'Optimization'],
   },
+  {
+    id: 'dotasage', number: '03', title: 'DotaSage',
+    eyebrow: 'Real-Time Draft Intelligence',
+    description: 'Open-source Dota 2 draft assistant combining counter/synergy scoring, game plans, and optional local live-game sync.',
+    tags: ['Open Source', 'React', 'Live Analytics'],
+  },
 ]
 
 function Logo() {
@@ -50,7 +56,7 @@ function Navbar({ onContact }) {
   const [open, setOpen] = useState(false)
   const navRef = useRef(null)
   const menuRef = useRef(null)
-  const links = [['Work', '#work'], ['Aegis', '#aegis'], ['Optima', '#optima'], ['Studio', '#about'], ['FAQ', '#questions'], ['Contact', '#contact']]
+  const links = [['Work', '#work'], ['Aegis', '#aegis'], ['Optima', '#optima'], ['DotaSage', '#dotasage'], ['Studio', '#about'], ['FAQ', '#questions'], ['Contact', '#contact']]
   useEffect(() => {
     const close = () => setOpen(false)
     const desktop = window.matchMedia('(min-width: 1101px)')

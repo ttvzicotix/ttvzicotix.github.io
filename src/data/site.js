@@ -60,4 +60,26 @@ export const projectDetails = {
     tech: ['Operations research', 'Optimization models', 'Scenario analysis', 'Geospatial interfaces'],
     link: { label: 'Explore the public lab', url: 'https://github.com/ttvzicotix/Optima-Public' },
   },
+  dotasage: {
+    name: 'DotaSage', status: 'Live open-source web app · v0.17', category: 'Real-time draft intelligence',
+    introduction: 'Turn live hero pools, counter/synergy scores, and player history into a clear draft edge — without giving up privacy.',
+    overview: 'DotaSage is an open-source Dota 2 draft assistant built with React, OpenDota integration, and an optional local Game State Integration (GSI) bridge. It scores counters, synergies, and game plans while keeping personal account IDs local.',
+    features: [
+      ['Counter & synergy scoring', 'Evaluates candidate picks against enemy threats and ally combos with clear role/lane context.'],
+      ['Optional live-game sync', 'Pairs with a localhost GSI companion bridge to detect live drafts without exposing private player state.'],
+      ['Privacy-first public build', 'Ships with zero hardcoded account IDs, API keys, or personal match exports.'],
+    ],
+    workflow: [
+      ['Connect optionally', 'Paste a Dota account ID or detect live from the local GSI bridge — no DotaSage account required.'],
+      ['Enter the draft', 'Track bans, ally picks, and enemy picks in real time.'],
+      ['Compare picks', 'Review scored counter/synergy suggestions and matchup plans.'],
+      ['Review post-match', 'Inspect outcomes and refine hero pool notes for future drafts.'],
+    ],
+    example: '“We need a safe offlane pick that handles their early push and combos with our mid.”',
+    exampleNote: 'Uses public OpenDota data plus optional local live-game state.',
+    boundaries: 'Open-source community tool deployed on Vercel. Not affiliated with Valve or Dota 2. Visual polish and deeper 5×5 matchup matrix refinements are tracked in GitHub issue #21.',
+    roadmap: ['Refined visual cleanup and draft clarity', '5×5 matchup matrix & data freshness indicators', 'More coherent advanced build guidance'],
+    tech: ['React', 'Vite', 'OpenDota API', 'Local GSI Bridge', 'Vercel'],
+    link: { label: 'Open DotaSage live', url: 'https://dotasage.vercel.app/' },
+  },
 }
