@@ -1,6 +1,4 @@
-// Public-facing configuration only. Never place API secrets, Stripe Price IDs, or webhook secrets here.
-const workspaceUrl = String(import.meta.env.VITE_ZICOTIX_WORKSPACE_URL || '').trim()
-
+// Public-facing configuration only. Never place API secrets here.
 export const site = {
   name: 'Zicotix',
   email: 'zicotixai@protonmail.com',
@@ -9,8 +7,6 @@ export const site = {
   formEndpoint: 'https://formsubmit.co/ajax/zicotixai@protonmail.com',
   // Enable only after Andrew confirms the activation and receives a test message.
   contactDeliveryVerified: false,
-  // Set only after the production Workspace/account service/Stripe test-mode launch gate is complete.
-  workspaceUrl: workspaceUrl || null,
   shopUrl: null,
 }
 export const socials = [
@@ -43,25 +39,25 @@ export const projectDetails = {
     link: null,
   },
   optima: {
-    name: 'Zicotix Workspace', status: 'Commercial product · launch build in development', category: 'Decision intelligence workspace',
-    introduction: 'One workspace for turning uncertain choices, evidence, product economics, and commerce performance into clearer decisions.',
-    overview: 'Zicotix Workspace combines four deterministic decision modules in one local-first project system. Core gives people enough real capability to prove the workflow for free; Pro and Studio unlock the product and commerce modules plus hosted intelligence where it adds value.',
+    name: 'Optima', status: 'Research prototype · foundation stage', category: 'Optimization & decision support',
+    introduction: '“Best” depends on what you are optimizing. Optima makes the objective, constraints, and tradeoffs visible.',
+    overview: 'Optima explores visual operations research: turning structured inputs into understandable alternatives. Its first focus is facility location—where to put a service or facility when travel distance, demand, and coverage matter.',
     features: [
-      ['Core · Free', 'Full Command + Research, three active projects, guided inputs, decision dashboards, local history/export, plus real sample previews of Scout + Commerce. Local deterministic work uses zero Z-Credits.'],
-      ['Pro · $14/month', 'All four modules with custom inputs, unlimited projects, saved Scout/Commerce runs, hosted Copilot and enrichment as the hosted service comes online, and 1,000 Z-Credits per paid cycle. A one-time 14-day trial includes 500 trial Z-Credits.'],
-      ['Studio · $44/month', 'Everything in Pro plus 5,000 Z-Credits per paid cycle and Batch Lab for comparing up to 100 deterministic scenarios locally. Scheduled automation remains a later governed roadmap feature rather than a launch claim.'],
+      ['Define the objective', 'Compare weighted total distance, worst-case distance, and coverage within a service threshold. Those objectives can lead to different locations.'],
+      ['Make constraints explicit', 'Treat demand, candidate sites, and operating limits as inputs to the decision—not details hidden inside a chat response.'],
+      ['Explain the recommendation', 'Show why one scenario is preferred and what changes when assumptions change.'],
     ],
     workflow: [
-      ['Frame the decision', 'Use Command to compare alternatives, hard constraints, confidence, tradeoffs, and winner sensitivity.'],
-      ['Interrogate the evidence', 'Use Research to expose support, contradiction, source quality, recency, independence, and evidence gaps.'],
-      ['Test the economics', 'Trial/Pro unlocks Scout for contribution margin, break-even acquisition economics, fixed-cost thresholds, and downside/base/upside scenarios.'],
-      ['Operate from the result', 'Trial/Pro unlocks Commerce for funnel integrity, bottleneck diagnosis, contribution economics, ad headroom, and bounded kill / iterate / scale signals. Project Pulse keeps the latest four-module picture together.'],
+      ['Describe the problem', 'Specify demand points, candidate locations, and the question you need to answer.'],
+      ['Choose an objective', 'Decide whether the priority is average travel, worst-case access, or service coverage.'],
+      ['Compare scenarios', 'Evaluate feasible alternatives and examine sensitivity to the inputs.'],
+      ['Make the decision', 'Use the results as decision support, with assumptions and limitations visible.'],
     ],
-    example: '“Should we launch this product, how robust is the decision, what evidence is weak, and what economics must be true before we scale?”',
-    exampleNote: 'Z-Credits are non-transferable service units with no cash value. They are used only for variable-cost hosted operations and are not charged for local deterministic runs.',
-    boundaries: 'The production Workspace URL is intentionally hidden until account hosting, monthly Stripe Price IDs, signed webhooks, test-mode checkout/cancellation, and release acceptance are verified. Stripe secrets and Price IDs never enter this public frontend. Paid local-module packaging is also being hardened so UI gating is not misrepresented as DRM.',
-    roadmap: ['Ship a verified downloadable Core build', 'Complete production account hosting + Stripe monthly checkout', 'Launch governed hosted Copilot/enrichment, then add scheduled Studio automation only after a durable worker and approval boundary exist'],
-    tech: ['React', 'Decision analysis', 'Evidence scoring', 'Local-first storage', 'Stripe subscriptions'],
-    link: workspaceUrl ? { label: 'Open Zicotix Workspace', url: workspaceUrl } : null,
+    example: '“Where should a new service center go: the lowest average travel distance, the smallest worst-case trip, or the greatest coverage?”',
+    exampleNote: 'Illustrative facility-location scenario; no customer dataset is exposed on this site.',
+    boundaries: 'The public lab is at foundation stage. The private core is separate; this site is not a hosted solver. Broader scheduling and routing modules are future directions, not finished features.',
+    roadmap: ['Facility-location comparisons and visual explanations', 'Reproducible public examples using synthetic data', 'Future layout, routing, allocation, and scheduling modules'],
+    tech: ['Operations research', 'Optimization models', 'Scenario analysis', 'Geospatial interfaces'],
+    link: { label: 'Explore the public lab', url: 'https://github.com/ttvzicotix/Optima-Public' },
   },
 }
