@@ -157,10 +157,12 @@ function Hero({ suspended = false }) {
 }
 
 function ProjectSection({ project, index, onDetails }) {
+  const hasArt = project.id === 'aegis' || project.id === 'optima'
+  const liveUrl = project.id === 'dotasage' ? 'https://dotasage.vercel.app/' : null
   return (
     <article className={`project project-${project.id}`} id={project.id} aria-labelledby={`${project.id}-title`}>
       <div className="project-art" aria-hidden="true">
-        <img src={art(project.id)} width="1648" height="928" alt="" loading="lazy" decoding="async" draggable="false" />
+        {hasArt && <img src={art(project.id)} width="1648" height="928" alt="" loading="lazy" decoding="async" draggable="false" />}
       </div>
       <div className="project-grid">
         <div className="project-copy" data-reveal>
@@ -168,7 +170,10 @@ function ProjectSection({ project, index, onDetails }) {
           <h2 id={`${project.id}-title`}>{project.title}</h2>
           <p className="project-eyebrow">{project.eyebrow}</p>
           <p className="project-description">{project.description}</p>
-          <button type="button" className="text-link" onClick={() => onDetails(project.id)} aria-haspopup="dialog" aria-label={`Learn more about ${project.title}`}>Explore {project.title}<span aria-hidden="true">↗</span></button>
+          <div style={{ display: 'flex', gap: '1.1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <button type="button" className="text-link" onClick={() => onDetails(project.id)} aria-haspopup="dialog" aria-label={`Learn more about ${project.title}`}>Explore {project.title}<span aria-hidden="true">↗</span></button>
+            {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="text-link">Open live app<span aria-hidden="true">↗</span></a>}
+          </div>
           <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         </div>
       </div>
@@ -203,7 +208,7 @@ function About({ onStory }) {
           <p>Zicotix explores what's possible at the intersection of intelligent software, automation, analytics, and human judgment. The focus is simple: build systems that are useful, understandable, and worth trusting.</p>
           <button type="button" className="pill" onClick={onStory} aria-haspopup="dialog">Meet the builder <span aria-hidden="true">↗</span></button>
         </div>
-        <div className="about-stat" data-reveal><strong>2+</strong><span>Flagship Projects</span></div>
+        <div className="about-stat" data-reveal><strong>3+</strong><span>Flagship Projects</span></div>
         <div className="about-stat" data-reveal><strong>∞</strong><span>Bigger Things Ahead</span></div>
         <blockquote data-reveal>“A more intelligent tomorrow.”<cite>— Zicotix</cite></blockquote>
       </div>
@@ -244,7 +249,7 @@ export default function App() {
     const params = new URLSearchParams(window.location.search)
     if (params.get('panel') === 'brand') return 'brand'
     const project = params.get('project')
-    return ['aegis', 'optima'].includes(project) ? project : null
+    return ['aegis', 'optima', 'dotasage'].includes(project) ? project : null
   })
   const closePanel = () => {
     const url = new URL(window.location.href)
@@ -285,7 +290,7 @@ export default function App() {
         <FocusAreas /><About onStory={() => setPanel('studio')} /><FAQ onContact={openContact} /><Contact onContact={openContact} />
       </main>
       <Footer onBrand={() => setPanel('brand')} />
-      {(panel === 'aegis' || panel === 'optima') && <ProjectDetails key={panel} id={panel} onClose={closePanel} onContact={openContact} />}
+      {(panel === 'aegis' || panel === 'optima' || panel === 'dotasage') && <ProjectDetails key={panel} id={panel} onClose={closePanel} onContact={openContact} />}
       {panel === 'studio' && <StudioDetails onClose={closePanel} onContact={openContact} />}
       {panel === 'brand' && <BrandKit onClose={closePanel} />}
       {panel === 'contact' && <ContactForm topic={contactTopic} onClose={closePanel} />}
