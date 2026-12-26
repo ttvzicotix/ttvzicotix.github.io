@@ -5,7 +5,7 @@ Checked 2026-09-14.
 - GitHub: https://github.com/ttvzicotix, owner of the connected repository.
 - TikTok: https://www.tiktok.com/@zicotix_, handle explicitly supplied by the owner (updated 2026-12-25).
 - YouTube: https://www.youtube.com/@Zicotix. A public HTTP 200 response includes channelMetadataRenderer.title = Zicotix, externalId = UCDU_CBpnuxuvTqcf0FKrPmg, keywords = Gaming and the canonical channel URL. Gaming/montage history matches the owner's description of the original channel. This is a public metadata match, not an OAuth ownership check.
-- Instagram: https://www.instagram.com/zicotixai/ is provisional. The owner first supplied zicotixai but also mentioned zicotix. Both public-page lookups returned HTTP 429; these are not evidence that either profile is missing. The selected candidate is documented for correction on owner confirmation.
+- Instagram: https://www.instagram.com/zicotix/, handle recovered and confirmed by the owner (2026-12-25).
 
 Metricool's connected brand returned no linked networks. No social accounts, permissions, bios, videos or profile pictures were edited in this pass. No further Instagram requests were made after the rate limit.
 
