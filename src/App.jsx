@@ -163,7 +163,7 @@ function Hero({ suspended = false }) {
 }
 
 function ProjectSection({ project, index, onDetails }) {
-  const hasArt = project.id === 'aegis' || project.id === 'optima'
+  const hasArt = true
   const liveUrl = project.id === 'dotasage'
     ? 'https://dotasage.vercel.app/'
     : project.id === 'degreeroi'
