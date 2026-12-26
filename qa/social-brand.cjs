@@ -10,7 +10,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:4176';
   for(const name of ['GitHub','TikTok','YouTube','Instagram']) assert.equal(await group.getByRole('link',{name:new RegExp('^'+name+':')}).count(),1);
  }
  const yt = p.locator('.footer-connect a[href="https://www.youtube.com/@Zicotix"]'); assert.equal(await yt.count(),1);
- const ig = p.locator('.footer-connect a[href="https://www.instagram.com/zicotixai/"]'); assert.equal(await ig.count(),1);
+ const ig = p.locator('.footer-connect a[href="https://www.instagram.com/zicotix/"]'); assert.equal(await ig.count(),1);
  checks.push('All four social buttons render in Contact and Footer with correct icons and configured URLs');
  await p.locator('.footer').scrollIntoViewIfNeeded();await p.screenshot({path:'qa/social-footer.png'});
  await p.getByRole('button',{name:'Brand kit',exact:false}).click();
@@ -43,6 +43,6 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:4176';
  checks.push('iPhone touch emulation: navigation, Aegis tabs, asset library and on-page contact remain usable');
  const desktop=await browser.newContext({viewport:{width:1440,height:1000}});const d=await desktop.newPage();d.on('pageerror',e=>errors.push(e.message));await d.goto(base,{waitUntil:'networkidle'});assert(await d.locator('.hero-canvas canvas').isVisible());await d.screenshot({path:'qa/desktop-home.png'});await d.getByRole('button',{name:'Pause atmosphere'}).click();assert.equal(await d.locator('.hero').getAttribute('data-paused'),'true');
  checks.push('Original artwork and rain retained; atmosphere pause works');assert.equal(errors.length,0);
- fs.writeFileSync('qa/social-brand-results.json',JSON.stringify({passed:true,checks,errors,checkedAt:new Date().toISOString(),limitations:['Instagram @zicotixai is owner-reported candidate, not confirmed ownership','FormSubmit activation and real inbox delivery remain pending','Touch emulation is not physical iPhone Safari testing']},null,2));
+ fs.writeFileSync('qa/social-brand-results.json',JSON.stringify({passed:true,checks,errors,checkedAt:new Date().toISOString(),limitations:['Instagram @zicotix recovered and owner-confirmed','FormSubmit activation and real inbox delivery remain pending','Touch emulation is not physical iPhone Safari testing']},null,2));
  console.log(JSON.stringify({passed:true,checks,errors},null,2));await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
