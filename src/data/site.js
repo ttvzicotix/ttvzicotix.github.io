@@ -82,4 +82,27 @@ export const projectDetails = {
     tech: ['React', 'Vite', 'OpenDota API', 'Local GSI Bridge', 'Vercel'],
     link: { label: 'Open DotaSage live', url: 'https://dotasage.vercel.app/' },
   },
+  degreeroi: {
+    name: 'DegreeROI', status: 'Team semester project · IEM 4723', category: 'Decision support & analytics',
+    introduction: 'Compare college degrees by real cost, debt, and career earnings instead of guessing at tuition stickers.',
+    overview: 'DegreeROI is an end-to-end decision-support system built as a team project for IEM 4723 (Information Systems Design) alongside teammates Ryan and Killian. It pairs a PostgreSQL database and Docker setup with an interactive Streamlit dashboard to explore higher-education ROI, graduate debt, and career outcomes.',
+    features: [
+      ['PostgreSQL + Docker stack', 'Structured relational schema and reproducible container setup so anyone can spin up the full pipeline locally.'],
+      ['Interactive Streamlit dashboard', 'Filter majors, debt loads, and earning projections side by side with clear visuals.'],
+      ['Collaborative build', 'Developed jointly as a team project — full source history lives on the upstream team repo and my fork on GitHub.'],
+    ],
+    workflow: [
+      ['Spin up the stack', 'Clone the repo and run Docker to boot PostgreSQL and the Streamlit dashboard together.'],
+      ['Load degree & wage data', 'Populate the relational tables covering tuition, debt, and graduate earnings outcomes.'],
+      ['Compare ROI paths', 'Filter majors and scenarios inside Streamlit to see payoff timelines and debt load.'],
+      ['Share the team repo', 'All code stays open on GitHub under both the upstream team repo (Rleslie356) and my fork.'],
+    ],
+    example: '“How does expected 10-year earnings stack up against total debt across two different majors?”',
+    exampleNote: 'Team credit: built alongside classmates Ryan and Killian (upstream repo: github.com/Rleslie356/DegreeROI).',
+    boundaries: 'Collaborative academic project (not a solo build). Hosted/local availability depends on running the Docker + Streamlit stack from GitHub.',
+    roadmap: ['Public team repository on Rleslie356/DegreeROI and fork on ttvzicotix/DegreeROI', 'Clean deployment note and live demo link when hosted'],
+    tech: ['Python', 'PostgreSQL', 'Docker', 'Streamlit', 'Decision Support'],
+    link: { label: 'View team repo (Rleslie356/DegreeROI)', url: 'https://github.com/Rleslie356/DegreeROI' },
+    secondaryLink: { label: 'View my fork (ttvzicotix/DegreeROI)', url: 'https://github.com/ttvzicotix/DegreeROI' },
+  },
 }
