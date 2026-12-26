@@ -38,6 +38,12 @@ const projects = [
     description: 'Open-source Dota 2 draft assistant combining counter/synergy scoring, game plans, and optional local live-game sync.',
     tags: ['Open Source', 'React', 'Live Analytics'],
   },
+  {
+    id: 'degreeroi', number: '04', title: 'DegreeROI',
+    eyebrow: 'Team Decision-Support System',
+    description: 'Collaborative IEM 4723 project built alongside Ryan and Killian — PostgreSQL, Docker, and Streamlit for higher-education ROI and debt analysis.',
+    tags: ['Team Project', 'PostgreSQL', 'Streamlit'],
+  },
 ]
 
 function Logo() {
@@ -56,7 +62,7 @@ function Navbar({ onContact }) {
   const [open, setOpen] = useState(false)
   const navRef = useRef(null)
   const menuRef = useRef(null)
-  const links = [['Work', '#work'], ['Aegis', '#aegis'], ['Optima', '#optima'], ['DotaSage', '#dotasage'], ['Studio', '#about'], ['FAQ', '#questions'], ['Contact', '#contact']]
+  const links = [['Work', '#work'], ['Aegis', '#aegis'], ['Optima', '#optima'], ['DotaSage', '#dotasage'], ['DegreeROI', '#degreeroi'], ['Studio', '#about'], ['Contact', '#contact']]
   useEffect(() => {
     const close = () => setOpen(false)
     const desktop = window.matchMedia('(min-width: 1101px)')
@@ -159,6 +165,8 @@ function Hero({ suspended = false }) {
 function ProjectSection({ project, index, onDetails }) {
   const hasArt = project.id === 'aegis' || project.id === 'optima'
   const liveUrl = project.id === 'dotasage' ? 'https://dotasage.vercel.app/' : null
+  const teamUrl = project.id === 'degreeroi' ? 'https://github.com/Rleslie356/DegreeROI' : null
+  const forkUrl = project.id === 'degreeroi' ? 'https://github.com/ttvzicotix/DegreeROI' : null
   return (
     <article className={`project project-${project.id}`} id={project.id} aria-labelledby={`${project.id}-title`}>
       <div className="project-art" aria-hidden="true">
@@ -170,9 +178,11 @@ function ProjectSection({ project, index, onDetails }) {
           <h2 id={`${project.id}-title`}>{project.title}</h2>
           <p className="project-eyebrow">{project.eyebrow}</p>
           <p className="project-description">{project.description}</p>
-          <div style={{ display: 'flex', gap: '1.1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div className="project-action-row">
             <button type="button" className="text-link" onClick={() => onDetails(project.id)} aria-haspopup="dialog" aria-label={`Learn more about ${project.title}`}>Explore {project.title}<span aria-hidden="true">↗</span></button>
             {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="text-link">Open live app<span aria-hidden="true">↗</span></a>}
+            {teamUrl && <a href={teamUrl} target="_blank" rel="noopener noreferrer" className="text-link">Team repo<span aria-hidden="true">↗</span></a>}
+            {forkUrl && <a href={forkUrl} target="_blank" rel="noopener noreferrer" className="text-link">My fork<span aria-hidden="true">↗</span></a>}
           </div>
           <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         </div>
@@ -208,7 +218,7 @@ function About({ onStory }) {
           <p>Zicotix explores what's possible at the intersection of intelligent software, automation, analytics, and human judgment. The focus is simple: build systems that are useful, understandable, and worth trusting.</p>
           <button type="button" className="pill" onClick={onStory} aria-haspopup="dialog">Meet the builder <span aria-hidden="true">↗</span></button>
         </div>
-        <div className="about-stat" data-reveal><strong>3+</strong><span>Flagship Projects</span></div>
+        <div className="about-stat" data-reveal><strong>4</strong><span>Shipped Projects</span></div>
         <div className="about-stat" data-reveal><strong>∞</strong><span>Bigger Things Ahead</span></div>
         <blockquote data-reveal>“A more intelligent tomorrow.”<cite>— Zicotix</cite></blockquote>
       </div>
@@ -249,7 +259,7 @@ export default function App() {
     const params = new URLSearchParams(window.location.search)
     if (params.get('panel') === 'brand') return 'brand'
     const project = params.get('project')
-    return ['aegis', 'optima', 'dotasage'].includes(project) ? project : null
+    return ['aegis', 'optima', 'dotasage', 'degreeroi'].includes(project) ? project : null
   })
   const closePanel = () => {
     const url = new URL(window.location.href)
@@ -290,7 +300,7 @@ export default function App() {
         <FocusAreas /><About onStory={() => setPanel('studio')} /><FAQ onContact={openContact} /><Contact onContact={openContact} />
       </main>
       <Footer onBrand={() => setPanel('brand')} />
-      {(panel === 'aegis' || panel === 'optima' || panel === 'dotasage') && <ProjectDetails key={panel} id={panel} onClose={closePanel} onContact={openContact} />}
+      {(panel === 'aegis' || panel === 'optima' || panel === 'dotasage' || panel === 'degreeroi') && <ProjectDetails key={panel} id={panel} onClose={closePanel} onContact={openContact} />}
       {panel === 'studio' && <StudioDetails onClose={closePanel} onContact={openContact} />}
       {panel === 'brand' && <BrandKit onClose={closePanel} />}
       {panel === 'contact' && <ContactForm topic={contactTopic} onClose={closePanel} />}
