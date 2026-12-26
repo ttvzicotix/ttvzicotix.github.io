@@ -17,13 +17,13 @@ export const socials = [
 ]
 export const projectDetails = {
   aegis: {
-    name: 'Aegis', status: 'Private platform · in development', category: 'Governed personal intelligence',
-    introduction: 'An assistant should understand the work, explain its reasoning, and know when to ask before acting. That is the idea behind Aegis.',
-    overview: 'Aegis is a personal-intelligence platform being developed to bring projects, context, model access, and tools into one coordinated experience. The goal is useful assistance with explicit boundaries—not an agent with unrestricted access to your digital life.',
+    name: 'Aegis', status: 'Active harness · local-first PWA & desktop', category: 'Governed personal intelligence',
+    introduction: 'An assistant should mediate every route, estimate cost before spending, and ask before acting. That is Aegis.',
+    overview: 'Aegis is a local-first AI harness and desktop/PWA shell that mediates local Ollama models, optional OpenRouter/Gemini BYOK APIs, MCP tools, and workspace diffs behind strict data-classification and approval gates.',
     features: [
-      ['Context with provenance', 'Connect a recommendation to the information behind it, keep uncertainty visible, and make corrections possible.'],
-      ['Local-first direction', 'Use local models where practical, with optional cloud providers for tasks that justify the cost and data sharing. Provider availability depends on the deployment.'],
-      ['Human authority', 'Separate drafting, recommending, and acting. Sensitive external actions require the appropriate approval.'],
+      ['Data-classification gate', 'Hard-blocks secrets from cloud routes and keeps sensitive data local or explicitly redacted before outbound calls.'],
+      ['Local-first streaming & BYOK', 'Auto-detects local Ollama with hardware-matched quantized models and streams optional OpenRouter or Gemini routes with pre-flight cost estimates.'],
+      ['Bounded tools & MCP', 'Runs read-only workspace checks automatically while pausing file writes, terminal runtime calls, MCP executions, and paid external actions for human approval.'],
     ],
     workflow: [
       ['Understand', 'Start with the goal, relevant context, and the limits of the request.'],
@@ -39,9 +39,9 @@ export const projectDetails = {
     link: null,
   },
   optima: {
-    name: 'Optima', status: 'Research prototype · foundation stage', category: 'Optimization & decision support',
-    introduction: '“Best” depends on what you are optimizing. Optima makes the objective, constraints, and tradeoffs visible.',
-    overview: 'Optima explores visual operations research: turning structured inputs into understandable alternatives. Its first focus is facility location—where to put a service or facility when travel distance, demand, and coverage matter.',
+    name: 'Optima', status: 'Interactive PWA demo · solver-backed core', category: 'Optimization & decision support',
+    introduction: '“Best” depends on what you are optimizing. Optima makes the objective, constraints, and tradeoffs visible on an interactive map.',
+    overview: 'Optima turns facility-location math into a clean, mobile-friendly decision tool powered by HiGHS. Compare efficiency (p-median), fairness (p-center), and coverage (maximal covering) visually with zero black-box AI math.',
     features: [
       ['Define the objective', 'Compare weighted total distance, worst-case distance, and coverage within a service threshold. Those objectives can lead to different locations.'],
       ['Make constraints explicit', 'Treat demand, candidate sites, and operating limits as inputs to the decision—not details hidden inside a chat response.'],
@@ -55,8 +55,8 @@ export const projectDetails = {
     ],
     example: '“Where should a new service center go: the lowest average travel distance, the smallest worst-case trip, or the greatest coverage?”',
     exampleNote: 'Illustrative facility-location scenario; no customer dataset is exposed on this site.',
-    boundaries: 'The public lab is at foundation stage. The private core is separate; this site is not a hosted solver. Broader scheduling and routing modules are future directions, not finished features.',
-    roadmap: ['Facility-location comparisons and visual explanations', 'Reproducible public examples using synthetic data', 'Future layout, routing, allocation, and scheduling modules'],
+    boundaries: 'Optima-Public ships a synthetic-only, offline interactive PWA demo (All Rights Reserved). The private HiGHS core stays separate; no customer data is exposed on this site.',
+    roadmap: ['Interactive spatial comparison PWA (live in Optima-Public)', 'Assisted problem definition wired to HiGHS validation', 'Mobile-first 2-tap field workflows & live facility map'],
     tech: ['Operations research', 'Optimization models', 'Scenario analysis', 'Geospatial interfaces'],
     link: { label: 'Explore the public lab', url: 'https://github.com/ttvzicotix/Optima-Public' },
   },
